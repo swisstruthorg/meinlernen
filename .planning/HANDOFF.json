@@ -1,12 +1,12 @@
 {
   "version": "1.0",
-  "timestamp": "2026-05-17T20:40:21.473Z",
+  "timestamp": "2026-05-17T21:11:31.613Z",
   "phase": "01",
   "phase_name": "trust-foundation",
   "phase_dir": ".planning/phases/01-trust-foundation",
   "plan": 0,
   "task": 1,
-  "total_tasks": 4,
+  "total_tasks": 5,
   "status": "paused",
   "completed_tasks": [
     {
@@ -19,66 +19,69 @@
       "id": 2,
       "name": "Revise the initial plan set to add validation coverage and reduce scope",
       "status": "done",
-      "progress": "Created a 4-plan structure in the planner worktree with 01-VALIDATION.md and updated Phase 1 roadmap entries there."
+      "progress": "Created the planner worktree plan set, validation contract, and walking-skeleton artifact."
     },
     {
       "id": 3,
-      "name": "Escalate after repeated checker blockers and attempt a deeper replan",
+      "name": "Reconcile planner worktree artifacts into the main planning area",
       "status": "done",
-      "progress": "Produced a reported 6-plan replan concept, but it was not confirmed on disk."
+      "progress": "Copied ROADMAP, research, 01-01 through 01-04 plans, 01-VALIDATION.md, and SKELETON.md into the main repo."
+    },
+    {
+      "id": 4,
+      "name": "Add the missing access-boundary plan and align the roadmap",
+      "status": "done",
+      "progress": "Created 01-04-PLAN.md for PLAT-02 access enforcement, created 01-05-PLAN.md for curriculum/template + PROF-03 mission selection, and updated ROADMAP.md to 5 plans."
     }
   ],
   "remaining_tasks": [
     {
-      "id": 4,
-      "name": "Materialize the smaller final Phase 1 plan split in the real planning artifacts",
-      "status": "in_progress"
-    },
-    {
       "id": 5,
-      "name": "Rerun the phase plan checker on the actual on-disk plan set",
+      "name": "Run the phase plan checker against the now-reconciled 5-plan set",
       "status": "not_started"
     }
   ],
   "blockers": [
     {
-      "description": "The reported 6-plan replan was not fully written to disk; the active planner worktree still contains only 01-01 through 01-04 plan files and its ROADMAP still says 4 plans.",
+      "description": "The 5-plan set now matches the validation contract structurally, but it has not yet been rerun through the plan checker after adding 01-04 and 01-05 and updating ROADMAP.",
       "type": "technical",
-      "workaround": "Resume by continuing or rerunning the planner with explicit instructions to physically write 01-05-PLAN.md and 01-06-PLAN.md and align ROADMAP.md before rerunning the checker."
-    },
-    {
-      "description": "The main repo planning area still has no local 01-01-PLAN.md through 01-04-PLAN.md files, so the active planning state currently lives only in the isolated planner worktree.",
-      "type": "technical",
-      "workaround": "Read the worktree artifacts first, then decide whether to copy/finalize them into the main planning area after checker pass."
+      "workaround": "Resume by reading the local 01-01 through 01-05 plan files plus ROADMAP and 01-VALIDATION.md, then run the checker before any further replanning or execution."
     }
   ],
   "human_actions_pending": [],
   "decisions": [
     {
-      "decision": "Phase 1 planning stayed in MVP mode and used a walking-skeleton approach.",
-      "rationale": "The roadmap and project constraints require a child-centered vertical slice with setup-to-child handoff as the proof path.",
+      "decision": "Phase 1 remains in MVP/walking-skeleton mode.",
+      "rationale": "The roadmap and product constraints require a vertical setup-to-child proof slice.",
       "phase": "01"
     },
     {
-      "decision": "The plan was split into smaller execution plans instead of one broad Phase 1 plan.",
-      "rationale": "The checker repeatedly blocked oversized scopes and incomplete requirement derivation.",
+      "decision": "Phase 1 is now split into five execution plans.",
+      "rationale": "This was needed to separate tooling, handoff UI, persistence/PLAT-03, access boundaries/PLAT-02, and curriculum+mission-selection/PROF-03 into checker-sized scopes.",
       "phase": "01"
     },
     {
-      "decision": "Package legitimacy checking was moved out of a Nyquist-scored blocking task.",
-      "rationale": "The earlier MISSING automated verification pattern caused a checker blocker.",
+      "decision": "PLAT-02 owns its own dedicated plan with `tests/integration/access-boundaries.test.ts`.",
+      "rationale": "The validation contract explicitly requires executable access-boundary evidence and the earlier plan set had no concrete owner for it.",
       "phase": "01"
     },
     {
-      "decision": "PLAT-03 and PROF-03 were treated as concrete runtime behaviors rather than documentation-only coverage.",
-      "rationale": "The checker required real persistence, real mission selection, and privacy-safe observability on the actual child path.",
+      "decision": "PROF-03 mission selection was separated into 01-05-PLAN.md.",
+      "rationale": "Keeping access enforcement separate from curriculum/template and mission-selection logic avoids mixing unrelated scopes and keeps the roadmap aligned.",
       "phase": "01"
     }
   ],
   "uncommitted_files": [
-    ".planning/STATE.md",
-    ".planning/config.json"
+    ".planning/ROADMAP.md",
+    ".planning/phases/01-trust-foundation/01-RESEARCH.md",
+    ".planning/phases/01-trust-foundation/01-01-PLAN.md",
+    ".planning/phases/01-trust-foundation/01-02-PLAN.md",
+    ".planning/phases/01-trust-foundation/01-03-PLAN.md",
+    ".planning/phases/01-trust-foundation/01-04-PLAN.md",
+    ".planning/phases/01-trust-foundation/01-05-PLAN.md",
+    ".planning/phases/01-trust-foundation/01-VALIDATION.md",
+    ".planning/phases/01-trust-foundation/SKELETON.md"
   ],
-  "next_action": "Open the planner worktree at /Users/admin/.claude/worktrees/agent-a9b968dc, verify that only 4 plans exist, then continue or rerun the planner so 01-05-PLAN.md and 01-06-PLAN.md plus aligned ROADMAP.md are actually written before rerunning the checker.",
-  "context_notes": "The important unresolved issue is not execution; it is reconciliation between planner-reported output and the actual on-disk planning artifacts. Do not trust the subagent summary without verifying the files it wrote."
+  "next_action": "Read the local Phase 1 plan set in `.planning/phases/01-trust-foundation/` and rerun the phase plan checker against the reconciled 5-plan artifacts before making any further plan edits.",
+  "context_notes": "The major artifact mismatch is resolved. The next gate is pure verification: the plan set is now present and internally aligned to the validation contract, but checker confirmation is still pending."
 }
