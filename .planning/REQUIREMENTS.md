@@ -120,49 +120,49 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PLAT-01 | TBD | Pending |
-| PLAT-02 | TBD | Pending |
-| PLAT-03 | TBD | Pending |
-| PROF-01 | TBD | Pending |
-| PROF-02 | TBD | Pending |
-| PROF-03 | TBD | Pending |
-| CURR-01 | TBD | Pending |
-| CURR-02 | TBD | Pending |
-| CURR-03 | TBD | Pending |
-| CURR-04 | TBD | Pending |
-| MISS-01 | TBD | Pending |
-| MISS-02 | TBD | Pending |
-| MISS-03 | TBD | Pending |
-| MISS-04 | TBD | Pending |
-| MISS-05 | TBD | Pending |
-| MISS-06 | TBD | Pending |
-| PROG-01 | TBD | Pending |
-| PROG-02 | TBD | Pending |
-| PROG-03 | TBD | Pending |
-| PROG-04 | TBD | Pending |
-| PROG-05 | TBD | Pending |
-| QUAL-01 | TBD | Pending |
-| QUAL-02 | TBD | Pending |
-| QUAL-03 | TBD | Pending |
-| QUAL-04 | TBD | Pending |
-| QUAL-05 | TBD | Pending |
-| AI-01 | TBD | Pending |
-| AI-02 | TBD | Pending |
-| AI-03 | TBD | Pending |
-| AI-04 | TBD | Pending |
-| AI-05 | TBD | Pending |
-| ADAPT-01 | TBD | Pending |
-| ADAPT-02 | TBD | Pending |
-| ADAPT-03 | TBD | Pending |
-| PARENT-01 | TBD | Pending |
-| PARENT-02 | TBD | Pending |
-| PARENT-03 | TBD | Pending |
+| PLAT-01 | Phase 1 | Pending |
+| PLAT-02 | Phase 1 | Pending |
+| PLAT-03 | Phase 1 | Pending |
+| PROF-01 | Phase 1 | Pending |
+| PROF-02 | Phase 2 | Pending |
+| PROF-03 | Phase 1 | Pending |
+| CURR-01 | Phase 1 | Pending |
+| CURR-02 | Phase 1 | Pending |
+| CURR-03 | Phase 1 | Pending |
+| CURR-04 | Phase 1 | Pending |
+| MISS-01 | Phase 2 | Pending |
+| MISS-02 | Phase 2 | Pending |
+| MISS-03 | Phase 2 | Pending |
+| MISS-04 | Phase 2 | Pending |
+| MISS-05 | Phase 2 | Pending |
+| MISS-06 | Phase 2 | Pending |
+| PROG-01 | Phase 2 | Pending |
+| PROG-02 | Phase 2 | Pending |
+| PROG-03 | Phase 2 | Pending |
+| PROG-04 | Phase 2 | Pending |
+| PROG-05 | Phase 2 | Pending |
+| QUAL-01 | Phase 3 | Pending |
+| QUAL-02 | Phase 3 | Pending |
+| QUAL-03 | Phase 3 | Pending |
+| QUAL-04 | Phase 3 | Pending |
+| QUAL-05 | Phase 3 | Pending |
+| AI-01 | Phase 3 | Pending |
+| AI-02 | Phase 3 | Pending |
+| AI-03 | Phase 3 | Pending |
+| AI-04 | Phase 3 | Pending |
+| AI-05 | Phase 3 | Pending |
+| ADAPT-01 | Phase 4 | Pending |
+| ADAPT-02 | Phase 4 | Pending |
+| ADAPT-03 | Phase 4 | Pending |
+| PARENT-01 | Phase 1 | Pending |
+| PARENT-02 | Phase 2 | Pending |
+| PARENT-03 | Phase 4 | Pending |
 
 **Coverage:**
 - v1 requirements: 37 total
-- Mapped to phases: 0
-- Unmapped: 37 ⚠
+- Mapped to phases: 37
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-05-17*
-*Last updated: 2026-05-17 after initial definition*
+*Last updated: 2026-05-17 after roadmap creation*
