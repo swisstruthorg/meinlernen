@@ -1,12 +1,12 @@
 {
   "version": "1.0",
-  "timestamp": "2026-05-18T18:51:13.613Z",
+  "timestamp": "2026-05-18T20:53:19.357Z",
   "phase": "01",
   "phase_name": "trust-foundation",
   "phase_dir": ".planning/phases/01-trust-foundation",
-  "plan": 2,
-  "task": 2,
-  "total_tasks": 7,
+  "plan": 3,
+  "task": 9,
+  "total_tasks": 11,
   "status": "paused",
   "completed_tasks": [
     {
@@ -59,28 +59,34 @@
     },
     {
       "id": 9,
-      "name": "Begin Phase 1 plan 01-02 walking skeleton shell",
+      "name": "Advance 01-02/01-03 test tooling so the Playwright handoff spec can type-check",
+      "status": "done",
+      "commit": "046936b"
+    },
+    {
+      "id": 10,
+      "name": "Begin Phase 1 plan 01-03 persistence handoff execution",
       "status": "in_progress",
-      "progress": "Created app/setup, app/child, global styles, client components, Supabase stubs, and the intentionally red Playwright handoff spec, but did not run verification or create the 01-02 summary/commit yet."
+      "progress": "Confirmed that the blocking TypeScript failure in tests/e2e/phase1-handoff.spec.ts was caused by a missing @playwright/test dependency, fixed it in package.json and package-lock.json, ran npm install, and verified npm exec -- tsc --noEmit passes. The actual 01-03 persistence implementation has not started."
     }
   ],
   "remaining_tasks": [
     {
-      "id": 10,
-      "name": "Verify and commit 01-02 walking skeleton shell",
-      "status": "not_started"
-    },
-    {
       "id": 11,
-      "name": "Continue /gsd:execute-phase 1 with 01-03 through 01-07",
+      "name": "Execute 01-03 relational child-profile persistence and setup-to-child handoff, then continue 01-04 through 01-07",
       "status": "not_started"
     }
   ],
   "blockers": [
     {
-      "description": "01-02 is not yet verified or committed.",
+      "description": "01-03 implementation has not started; only the Playwright dependency/tooling blocker was fixed.",
       "type": "technical",
-      "workaround": "Run the Playwright contract for tests/e2e/phase1-handoff.spec.ts, fix any scaffold issues, write 01-02-SUMMARY.md, and commit only the 01-02 files."
+      "workaround": "Resume from 01-03-PLAN.md and implement the persistence slice exactly as planned before treating the handoff flow as complete."
+    },
+    {
+      "description": "There are many unrelated modified and untracked files in /Users/admin that must not be accidentally staged during future Phase 1 commits.",
+      "type": "technical",
+      "workaround": "Stage Phase 1 files explicitly by path and inspect git diff/git status before every commit."
     }
   ],
   "human_actions_pending": [],
@@ -101,26 +107,49 @@
       "phase": "01"
     },
     {
-      "decision": "01-02 remains intentionally RED until persistence lands in 01-03.",
-      "rationale": "The plan requires a failing setup-to-child E2E contract before the real backend handoff exists.",
+      "decision": "Treat the Playwright package fix as a separate prerequisite commit, not as completion of the persistence plan.",
+      "rationale": "It removed a tooling blocker and restored type-checking, but it did not implement the actual 01-03 database-backed handoff behavior.",
       "phase": "01"
     }
   ],
   "uncommitted_files": [
     ".planning/HANDOFF.json",
     ".planning/phases/01-trust-foundation/.continue-here.md",
-    "app/layout.tsx",
-    "app/page.tsx",
-    "app/setup/page.tsx",
-    "app/child/page.tsx",
-    "app/globals.css",
-    "src/components/child-profile-form.tsx",
-    "src/components/mission-home-card.tsx",
-    "src/lib/supabase/server.ts",
-    "src/lib/supabase/client.ts",
-    "tests/e2e/phase1-handoff.spec.ts",
-    "tests/e2e/README.md"
+    ".planning/ROADMAP.md",
+    ".planning/STATE.md",
+    ".planning/config.json",
+    ".planning/phases/01-trust-foundation/01-RESEARCH.md",
+    "Applications/swiss-truth-mcp/.gitignore",
+    "Applications/swiss-truth-mcp/Dockerfile",
+    "Applications/swiss-truth-mcp/README.md",
+    "Applications/swiss-truth-mcp/deploy/cron-renewal.sh",
+    "Applications/swiss-truth-mcp/deploy/update.sh",
+    "Applications/swiss-truth-mcp/docker-compose.prod.yml",
+    "Applications/swiss-truth-mcp/pyproject.toml",
+    "Applications/swiss-truth-mcp/smithery.yaml",
+    "Applications/swiss-truth-mcp/src/swiss_truth_mcp/api/main.py",
+    "Applications/swiss-truth-mcp/src/swiss_truth_mcp/api/routes/dashboard.py",
+    "Applications/swiss-truth-mcp/src/swiss_truth_mcp/api/routes/feed.py",
+    "Applications/swiss-truth-mcp/src/swiss_truth_mcp/api/routes/generate.py",
+    "Applications/swiss-truth-mcp/src/swiss_truth_mcp/api/routes/n8n.py",
+    "Applications/swiss-truth-mcp/src/swiss_truth_mcp/auth/__init__.py",
+    "Applications/swiss-truth-mcp/src/swiss_truth_mcp/config.py",
+    "Applications/swiss-truth-mcp/src/swiss_truth_mcp/db/queries.py",
+    "Applications/swiss-truth-mcp/src/swiss_truth_mcp/db/schema.py",
+    "Applications/swiss-truth-mcp/src/swiss_truth_mcp/integrations/webhook.py",
+    "Applications/swiss-truth-mcp/src/swiss_truth_mcp/mcp_server/server.py",
+    "Applications/swiss-truth-mcp/src/swiss_truth_mcp/mcp_server/tools.py",
+    "Applications/swiss-truth-mcp/src/swiss_truth_mcp/seed/generator.py",
+    "Applications/swiss-truth-mcp/src/swiss_truth_mcp/seed/loader.py",
+    "Applications/swiss-truth-mcp/src/swiss_truth_mcp/templates/analytics.html",
+    "Applications/swiss-truth-mcp/src/swiss_truth_mcp/templates/base.html",
+    "Applications/swiss-truth-mcp/src/swiss_truth_mcp/templates/generate.html",
+    "Applications/swiss-truth-mcp/src/swiss_truth_mcp/templates/trust.html",
+    "Applications/swiss-truth-mcp/src/swiss_truth_mcp/validation/conflict_detect.py",
+    "Applications/swiss-truth-mcp/src/swiss_truth_mcp/validation/pre_screen.py",
+    "Applications/swiss-truth-mcp/tests/conftest.py",
+    "tsconfig.json"
   ],
-  "next_action": "Resume with /gsd:execute-phase 1, finish verification and commit for 01-02 before starting 01-03.",
-  "context_notes": "Execution already crossed the worktree visibility failure that blocked the first executor attempt. 01-01 is complete on the main checkout. 01-02 files exist locally, but the session stopped before Playwright verification, summary writing, and commit."
+  "next_action": "Resume with /gsd:execute-phase 1 and start from .planning/phases/01-trust-foundation/01-03-PLAN.md, using the now-fixed Playwright/TypeScript setup as a prerequisite, not as plan completion.",
+  "context_notes": "This session did not advance the product implementation itself. It isolated and fixed a tooling blocker: @playwright/test was missing from package.json even though the repo already had Playwright config and E2E specs importing it. Commit 046936b fixes that and makes npm exec -- tsc --noEmit pass again. The next agent should not waste time re-debugging the type error; it should move into the real 01-03 persistence work while being careful about the heavily dirty repo state."
 }
