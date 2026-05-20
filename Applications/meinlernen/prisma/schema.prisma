@@ -27,3 +27,15 @@ model ChildProfile {
 
   @@index([parentId, createdAt])
 }
+
+model ObservabilityEvent {
+  id         String   @id @default(cuid())
+  eventName  String
+  entityType String
+  entityId   String
+  outcome    String
+  metadata   String
+  createdAt  DateTime @default(now())
+
+  @@index([eventName, entityType, entityId])
+}

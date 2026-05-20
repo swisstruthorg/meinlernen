@@ -1,8 +1,9 @@
 import { MissionHomeCard } from "@/src/components/mission-home-card";
-import { getLatestChildProfileForParent } from "@/src/features/profiles/queries";
+import { getAuthorizedChildProfile } from "@/src/features/access/queries";
 
 export default async function ChildPage() {
-  const childProfile = await getLatestChildProfileForParent();
+  const authorizedProfile = await getAuthorizedChildProfile({});
+  const childProfile = authorizedProfile.status === "authorized" ? authorizedProfile.childProfile : null;
 
   return (
     <main className="shell childShell">
