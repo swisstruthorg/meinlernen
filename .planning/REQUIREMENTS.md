@@ -15,7 +15,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Child Profile
 
-- [ ] **PROF-01**: Parent can create a pseudonymous child profile with nickname, grade level, and coarse interests.
+- [x] **PROF-01**: Parent can create a pseudonymous child profile with nickname, grade level, and coarse interests.
 - [ ] **PROF-02**: Child can return to their profile and continue with saved progress.
 - [ ] **PROF-03**: System uses grade level and interests to select appropriate missions without exposing raw child identity to AI prompts.
 
@@ -67,7 +67,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Parent Trust
 
-- [ ] **PARENT-01**: Parent can complete minimal setup required for child use.
+- [x] **PARENT-01**: Parent can complete minimal setup required for child use.
 - [ ] **PARENT-02**: Parent can see a minimal trust summary showing what the child practiced and that content is curriculum-aligned, checked, ad-free, and child-safe.
 - [ ] **PARENT-03**: Parent can request deletion/export of child profile data or equivalent privacy controls appropriate for MVP.
 
@@ -123,7 +123,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PLAT-01 | Phase 1 | Pending |
 | PLAT-02 | Phase 1 | Pending |
 | PLAT-03 | Phase 1 | Pending |
-| PROF-01 | Phase 1 | Pending |
+| PROF-01 | Phase 1 | Complete |
 | PROF-02 | Phase 2 | Pending |
 | PROF-03 | Phase 1 | Pending |
 | CURR-01 | Phase 1 | Pending |
@@ -154,7 +154,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ADAPT-01 | Phase 4 | Pending |
 | ADAPT-02 | Phase 4 | Pending |
 | ADAPT-03 | Phase 4 | Pending |
-| PARENT-01 | Phase 1 | Pending |
+| PARENT-01 | Phase 1 | Complete |
 | PARENT-02 | Phase 2 | Pending |
 | PARENT-03 | Phase 4 | Pending |
 

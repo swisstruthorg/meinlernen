@@ -25,7 +25,15 @@
   3. System stores child profiles, learning data, and observability events with parent-owned access boundaries and minimized child PII.
   4. System contains a narrow reviewed Swiss grades 3–6 mathematics curriculum slice with prerequisites, difficulty bands, competency references, and source/review notes.
   5. System contains deterministic task templates with parameters, solution logic, accepted answers, hints, and validation metadata.
-**Plans**: TBD
+**Plans:** 7 plans
+Plans:
+- [ ] 01-01-PLAN.md — Create the Phase 1 tooling scaffold only for Next.js, Tailwind, ESLint, and Playwright.
+- [ ] 01-02-PLAN.md — Build the walking-skeleton setup and child route shell with a failing parent-to-child handoff E2E contract.
+- [x] 01-03-PLAN.md — Implement relational child-profile persistence and the real setup-to-child DB handoff path.
+- [ ] 01-04-PLAN.md — Apply and verify parent-owned child-profile access boundaries on the real runtime/database query path.
+- [ ] 01-05-PLAN.md — Seed the reviewed fractions micro-skill and deterministic template control plane.
+- [ ] 01-06-PLAN.md — Implement the privacy-safe PLAT-03 observability ledger for setup, validation, provenance-ready metadata, and errors.
+- [ ] 01-07-PLAN.md — Implement the concrete PROF-03 mission-selection path on `/child` using persisted grade and normalized interests.
 **UI hint**: yes
 
 ### Phase 2: Approved Child Learning Loop
@@ -71,7 +79,7 @@
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Trust Foundation | 0/0 | Not started | - |
+| 1. Trust Foundation | 3/7 | In Progress | - |
 | 2. Approved Child Learning Loop | 0/0 | Not started | - |
 | 3. Content Quality and AI Personalization | 0/0 | Not started | - |
 | 4. Adaptive MVP Readiness | 0/0 | Not started | - |
