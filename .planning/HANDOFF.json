@@ -1,10 +1,10 @@
 {
   "version": "1.0",
-  "timestamp": "2026-05-20T20:29:04.935Z",
+  "timestamp": "2026-05-20T21:05:03.461Z",
   "phase": "02",
   "phase_name": "approved-child-learning-loop",
   "phase_dir": ".planning/phases/02-approved-child-learning-loop",
-  "plan": 2,
+  "plan": 3,
   "task": 0,
   "total_tasks": 3,
   "status": "paused",
@@ -19,21 +19,22 @@
       "id": 2,
       "name": "Execute Wave 1 RED contract plan 02-01",
       "status": "done",
-      "progress": "Wave 1 RED tests and summary were merged back to main in 0f39318."
+      "progress": "Wave 1 RED tests and summary were merged back to main in 0f39318 after child executor commits 22e1855, 30c1988, and 8b457c2."
     },
     {
       "id": 3,
-      "name": "Restore and commit the build gate fix after Wave 1",
+      "name": "Restore and commit the Wave 1 post-merge build gate",
       "status": "done",
       "progress": "The Next.js path alias and follow-up type fixes were committed in 3546536 after `npm --prefix /Users/admin/Applications/meinlernen run build` passed."
-    }
-  ],
-  "remaining_tasks": [
+    },
     {
       "id": 4,
       "name": "Execute Wave 2 plan 02-02",
-      "status": "not_started"
-    },
+      "status": "done",
+      "progress": "Executor worktree worktree-agent-a950ea0f completed commits 1c3d6ee, b58300e, e6dccee, and 5e2b853. The branch was merged back to main in merge commit fc252d5. The post-merge build/test gate initially failed because the main checkout had a stale Prisma client after schema changes; `npm --prefix /Users/admin/Applications/meinlernen run prisma:generate` fixed it. Verification then passed: `npm --prefix /Users/admin/Applications/meinlernen run build`, targeted `tests/integration/mission-loop.test.ts`, and the full Vitest suite all passed."
+    }
+  ],
+  "remaining_tasks": [
     {
       "id": 5,
       "name": "Execute Wave 3 plan 02-03 with its human checkpoint",
@@ -46,11 +47,6 @@
     }
   ],
   "blockers": [
-    {
-      "description": "The isolated executor for plan 02-02 cannot proceed because the environment denied Bash for its mandatory first-step worktree HEAD safety assertion.",
-      "type": "human_action",
-      "workaround": "Re-run `/gsd:execute-phase 02` or re-dispatch the 02-02 executor with Bash permission allowed for the initial git branch safety check."
-    },
     {
       "description": "The repo root at /Users/admin is heavily dirty with unrelated files and other projects.",
       "type": "technical",
@@ -65,15 +61,14 @@
       "description": "Playwright WebKit is unavailable on this macOS 13 host for later UI verification.",
       "type": "external",
       "workaround": "Use Chromium locally and defer WebKit/tablet verification to supported CI or another host during Wave 3 validation."
-    }
-  ],
-  "human_actions_pending": [
+    },
     {
-      "action": "Allow Bash for the executor's first worktree HEAD safety assertion.",
-      "context": "Plan 02-02 cannot start until the executor confirms it is on a safe worktree-agent-* branch rather than main.",
-      "blocking": true
+      "description": "Residual locked executor worktree /Users/admin/.claude/worktrees/agent-a950ea0f remains after Wave 2 merge because `git worktree remove` reported it was locked by the Claude agent process.",
+      "type": "technical",
+      "workaround": "Do not rely on broad worktree cleanup. It is already merged; leave it alone unless deliberately cleaning locked worktrees later."
     }
   ],
+  "human_actions_pending": [],
   "decisions": [
     {
       "decision": "Keep Phase 2 in MVP vertical-slice mode.",
@@ -89,13 +84,19 @@
       "decision": "Preserve server-side authorization, deterministic grading, and privacy-safe observability as hard boundaries.",
       "rationale": "The locked context and research artifacts require ownership resolution, correctness checks, and telemetry redaction to stay server-side.",
       "phase": "02"
+    },
+    {
+      "decision": "Regenerate Prisma client in the main checkout after merging schema-changing executor worktrees.",
+      "rationale": "The Wave 2 executor self-check passed in its worktree, but the main checkout build and tests failed until `prisma generate` refreshed @prisma/client for the merged schema.",
+      "phase": "02"
     }
   ],
   "uncommitted_files": [
     "/Users/admin/.planning/HANDOFF.json",
     "/Users/admin/.planning/phases/02-approved-child-learning-loop/.continue-here.md",
+    "/Users/admin/.planning/ROADMAP.md",
     "/Users/admin/.planning/STATE.md"
   ],
-  "next_action": "Start by resuming Phase 2 at Wave 2 plan 02-02, but this time allow Bash for the executor's mandatory worktree HEAD safety assertion so the isolated executor can actually begin reading the plan and making atomic commits.",
-  "context_notes": "The old post-merge gate is already resolved: the Wave 1 build blocker was fixed and committed in 3546536. The immediate resume point is not troubleshooting the build anymore; it is getting the 02-02 executor past the environment permission denial so actual implementation can begin."
+  "next_action": "Resume Phase 2 at Wave 3 plan 02-03. Read the 02-03 plan and UI spec, dispatch/execute Wave 3, preserve explicit path staging, check untracked merge collisions before merging any worktree, then run build/test gates again.",
+  "context_notes": "Wave 2 is complete and green after the main checkout Prisma client regeneration. Do not re-run Wave 2 unless investigating a regression. The next productive work is the child UI and parent trust view in 02-03, followed by phase-level review and verification."
 }
