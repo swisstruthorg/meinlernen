@@ -9,10 +9,11 @@ export const observabilityEventNameSchema = z.enum([
   "setup_validation_failed",
   "setup_server_error",
   "child_handoff_ready",
+  "mission_selected",
 ]);
 export type ObservabilityEventName = z.infer<typeof observabilityEventNameSchema>;
 
-export const observabilityOutcomeSchema = z.enum(["success", "rejected", "error", "ready", "denied"]);
+export const observabilityOutcomeSchema = z.enum(["success", "rejected", "error", "ready", "denied", "selected"]);
 export type ObservabilityOutcome = z.infer<typeof observabilityOutcomeSchema>;
 
 export type SafeObservabilityMetadata = Record<string, string | number | boolean | string[] | null | undefined>;
