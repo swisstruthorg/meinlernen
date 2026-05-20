@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { SelectedMission } from "@/src/features/mission-selection/schema";
 import { redactObservabilityMetadata, safeValidationMetadata } from "@/src/features/observability/redaction";
 import type { ObservabilityEventName, ObservabilityOutcome, SafeObservabilityMetadata } from "@/src/features/observability/schema";
 import { prisma } from "@/src/lib/prisma";
@@ -93,5 +94,15 @@ export async function recordChildHandoffReadyEvent(input: {
       parentId: input.parentId,
       grade: input.grade,
     },
+  });
+}
+
+export async function recordMissionSelectedEvent(mission: SelectedMission) {
+  await recordObservabilityEvent({
+    eventName: "mission_selected",
+    entityType: "child_profile",
+    entityId: mission.childProfileId,
+    outcome: "selected",
+    metadata: mission.observabilityMetadata,
   });
 }

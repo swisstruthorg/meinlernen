@@ -2,7 +2,7 @@ import { MissionHomeCard } from "@/src/components/mission-home-card";
 import { getChildPageData } from "@/src/features/child/page-data";
 
 export default async function ChildPage() {
-  const { childProfile } = await getChildPageData();
+  const { childProfile, selectedMission } = await getChildPageData();
 
   return (
     <main className="shell childShell">
@@ -13,7 +13,7 @@ export default async function ChildPage() {
         </h1>
         <p className="copy">
           {childProfile
-            ? `Startklar für die ${childProfile.grade}. Klasse mit ${childProfile.interests}.`
+            ? `Startklar für die ${childProfile.grade}. Klasse mit einer geprüften Mission zu ${selectedMission?.skill.childLabel ?? "Bruchteilen"}.`
             : "Ein klarer nächster Schritt führt direkt in die erste Mission."}
         </p>
       </section>
