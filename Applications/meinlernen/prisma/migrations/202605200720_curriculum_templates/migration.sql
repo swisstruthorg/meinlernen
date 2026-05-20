@@ -1,0 +1,2 @@
+-- Placeholder migration for RED test phase.
+-- Task 2 will replace this with the reviewed curriculum/template schema changes.
