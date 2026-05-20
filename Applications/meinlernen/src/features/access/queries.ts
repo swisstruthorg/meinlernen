@@ -59,6 +59,7 @@ export async function getAuthorizedChildProfile(input: {
     orderBy: [{ updatedAt: "desc" }, { createdAt: "desc" }],
     select: {
       id: true,
+      parentId: true,
       nickname: true,
       grade: true,
       interests: true,
