@@ -1,25 +1,11 @@
-import { prisma } from "@/src/lib/prisma";
-import { getParentSession } from "@/src/features/auth/session";
+import { getAuthorizedChildProfile } from "@/src/features/access/queries";
 
 export async function getLatestChildProfileForParent() {
-  const parentSession = await getParentSession();
-  const parent = await prisma.parentAccount.findUnique({
-    where: { sessionKey: parentSession.sessionKey },
-    select: { id: true },
-  });
+  const result = await getAuthorizedChildProfile({});
 
-  if (!parent) {
+  if (result.status === "denied") {
     return null;
   }
 
-  return prisma.childProfile.findFirst({
-    where: { parentId: parent.id },
-    orderBy: [{ updatedAt: "desc" }, { createdAt: "desc" }],
-    select: {
-      id: true,
-      nickname: true,
-      grade: true,
-      interests: true,
-    },
-  });
+  return result.childProfile;
 }
