@@ -106,3 +106,29 @@ export async function recordMissionSelectedEvent(mission: SelectedMission) {
     metadata: mission.observabilityMetadata,
   });
 }
+
+export async function recordMission(input: {
+  eventName:
+    | "mission_started"
+    | "mission_resumed"
+    | "mission_answer_submitted"
+    | "mission_hint_requested"
+    | "mission_unknown_selected"
+    | "mission_completed"
+    | "reward_unlocked";
+  missionSessionId: string;
+  childProfileId: string;
+  outcome: ObservabilityOutcome;
+  metadata?: SafeObservabilityMetadata;
+}) {
+  await recordObservabilityEvent({
+    eventName: input.eventName,
+    entityType: "mission_session",
+    entityId: input.missionSessionId,
+    outcome: input.outcome,
+    metadata: {
+      childProfileId: input.childProfileId,
+      ...input.metadata,
+    },
+  });
+}

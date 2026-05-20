@@ -16,32 +16,38 @@ model ParentAccount {
 }
 
 model ChildProfile {
-  id        String        @id @default(cuid())
-  parentId  String
-  nickname  String
-  grade     Int
-  interests String
-  createdAt DateTime      @default(now())
-  updatedAt DateTime      @updatedAt
-  parent    ParentAccount @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  id                    String                    @id @default(cuid())
+  parentId              String
+  nickname              String
+  grade                 Int
+  interests             String
+  createdAt             DateTime                  @default(now())
+  updatedAt             DateTime                  @updatedAt
+  parent                ParentAccount             @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  missionSessions       MissionSession[]
+  progressRecords       ChildProgressRecord[]
+  collectibleUnlocks    ChildCollectibleUnlock[]
 
   @@index([parentId, createdAt])
 }
 
 model CurriculumSkill {
-  id                  String             @id @default(cuid())
-  slug                String             @unique
-  topic               String
-  childLabel          String
-  sourceReference     String
-  reviewStatus        String
-  gradeSuitability    String
-  difficultyBand      String
-  competencyReference String
-  prerequisites       String
-  createdAt           DateTime           @default(now())
-  updatedAt           DateTime           @updatedAt
-  templates           DeterministicTaskTemplate[]
+  id                     String                  @id @default(cuid())
+  slug                   String                  @unique
+  topic                  String
+  childLabel             String
+  sourceReference        String
+  reviewStatus           String
+  gradeSuitability       String
+  difficultyBand         String
+  competencyReference    String
+  prerequisites          String
+  createdAt              DateTime                @default(now())
+  updatedAt              DateTime                @updatedAt
+  templates              DeterministicTaskTemplate[]
+  missionSessions        MissionSession[]
+  progressRecords        ChildProgressRecord[]
+  collectibleDefinitions CollectibleDefinition[]
 
   @@index([topic, reviewStatus])
 }
@@ -59,8 +65,114 @@ model DeterministicTaskTemplate {
   createdAt            DateTime        @default(now())
   updatedAt            DateTime        @updatedAt
   curriculumSkill      CurriculumSkill @relation(fields: [curriculumSkillId], references: [id], onDelete: Cascade)
+  missionSessions      MissionSession[]
+  collectibleDefinitions CollectibleDefinition[]
 
   @@index([curriculumSkillId])
+}
+
+model MissionSession {
+  id                    String                 @id @default(cuid())
+  childProfileId        String
+  curriculumSkillId     String
+  deterministicTemplateId String
+  skillLabel            String
+  status                String
+  totalTasks            Int
+  currentTaskIndex      Int                    @default(0)
+  startedAt             DateTime               @default(now())
+  completedAt           DateTime?
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
+  childProfile          ChildProfile           @relation(fields: [childProfileId], references: [id], onDelete: Cascade)
+  curriculumSkill       CurriculumSkill        @relation(fields: [curriculumSkillId], references: [id], onDelete: Restrict)
+  deterministicTemplate DeterministicTaskTemplate @relation(fields: [deterministicTemplateId], references: [id], onDelete: Restrict)
+  tasks                 MissionTask[]
+  progressRecords       ChildProgressRecord[]
+  collectibleUnlocks    ChildCollectibleUnlock[]
+
+  @@index([childProfileId, status, startedAt])
+  @@index([curriculumSkillId])
+}
+
+model MissionTask {
+  id                 String           @id @default(cuid())
+  missionSessionId   String
+  taskOrder          Int
+  prompt             String
+  answerFormat       String
+  correctAnswer      String
+  hintText           String
+  validationMetadata String
+  completedAt        DateTime?
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  missionSession     MissionSession   @relation(fields: [missionSessionId], references: [id], onDelete: Cascade)
+  attempts           MissionAttempt[]
+
+  @@unique([missionSessionId, taskOrder])
+  @@index([missionSessionId, completedAt])
+}
+
+model MissionAttempt {
+  id              String      @id @default(cuid())
+  missionTaskId   String
+  submittedAnswer String?
+  isCorrect       Boolean
+  attemptType     String
+  attemptNumber   Int
+  createdAt       DateTime    @default(now())
+  missionTask     MissionTask @relation(fields: [missionTaskId], references: [id], onDelete: Cascade)
+
+  @@index([missionTaskId, createdAt])
+}
+
+model ChildProgressRecord {
+  id               String         @id @default(cuid())
+  childProfileId   String
+  missionSessionId String
+  curriculumSkillId String
+  practicedTopic   String
+  completedTaskCount Int
+  completedAt      DateTime       @default(now())
+  childProfile     ChildProfile   @relation(fields: [childProfileId], references: [id], onDelete: Cascade)
+  missionSession   MissionSession @relation(fields: [missionSessionId], references: [id], onDelete: Cascade)
+  curriculumSkill  CurriculumSkill @relation(fields: [curriculumSkillId], references: [id], onDelete: Restrict)
+
+  @@unique([missionSessionId])
+  @@index([childProfileId, completedAt])
+}
+
+model CollectibleDefinition {
+  id                    String                   @id @default(cuid())
+  slug                  String                   @unique
+  curriculumSkillId     String
+  deterministicTemplateId String
+  label                 String
+  description           String
+  imageAlt              String
+  reviewStatus          String
+  createdAt             DateTime                 @default(now())
+  updatedAt             DateTime                 @updatedAt
+  curriculumSkill        CurriculumSkill          @relation(fields: [curriculumSkillId], references: [id], onDelete: Cascade)
+  deterministicTemplate  DeterministicTaskTemplate @relation(fields: [deterministicTemplateId], references: [id], onDelete: Cascade)
+  unlocks               ChildCollectibleUnlock[]
+
+  @@index([curriculumSkillId, reviewStatus])
+}
+
+model ChildCollectibleUnlock {
+  id                     String                 @id @default(cuid())
+  childProfileId         String
+  collectibleDefinitionId String
+  sourceMissionSessionId String
+  unlockedAt             DateTime               @default(now())
+  childProfile           ChildProfile           @relation(fields: [childProfileId], references: [id], onDelete: Cascade)
+  collectibleDefinition  CollectibleDefinition  @relation(fields: [collectibleDefinitionId], references: [id], onDelete: Restrict)
+  sourceMissionSession   MissionSession         @relation(fields: [sourceMissionSessionId], references: [id], onDelete: Cascade)
+
+  @@unique([childProfileId, collectibleDefinitionId, sourceMissionSessionId])
+  @@index([childProfileId, unlockedAt])
 }
 
 model ObservabilityEvent {

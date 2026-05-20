@@ -72,7 +72,7 @@ describe("Phase 2 mission loop contracts", () => {
       currentTaskIndex: 0,
       status: "active",
     });
-    expect(mission.tasks).toHaveLength(expect.any(Number));
+    expect(Array.isArray(mission.tasks)).toBe(true);
     expect(mission.tasks.length).toBeGreaterThanOrEqual(5);
     expect(mission.tasks.length).toBeLessThanOrEqual(8);
   });
@@ -174,15 +174,21 @@ describe("Phase 2 mission loop contracts", () => {
   });
 
   test("T-02-02 getChildLearningSummary returns progress, collection preview, and trust facts without raw child PII", async () => {
-    const { child } = await seedChildAndMissionSelection();
-    const { getChildLearningSummary } = await import("@/src/features/progress/summary");
+    const { child, selectedMission } = await seedChildAndMissionSelection();
+    const { startOrResumeMission, completeMission } = await import("@/src/features/mission-loop/service");
+    const { getChildLearningSummary, buildParentTrustSummary } = await import("@/src/features/progress/summary");
 
+    const mission = await startOrResumeMission({ childProfileId: child.id, selectedMission });
+    await completeMission({ missionId: mission.id });
     const summary = await getChildLearningSummary({ childProfileId: child.id });
+    const parentTrust = await buildParentTrustSummary({ childProfileId: child.id });
 
     expect(summary).toMatchObject({
       childProfileId: child.id,
-      recentProgress: expect.any(Array),
-      collectionPreview: expect.any(Array),
+      recentProgress: [expect.objectContaining({ practicedTopic: "Bruchteile entdecken", completedTaskCount: 5 })],
+      collectionPreview: [expect.objectContaining({ label: "Bruch-Entdecker Karte" })],
+      latestUnlockedCollectible: expect.objectContaining({ label: "Bruch-Entdecker Karte" }),
+      totalCollectiblesEarned: 1,
       trustFacts: expect.arrayContaining([
         "Geprüft",
         "Lehrplan-bezogen",
@@ -190,6 +196,10 @@ describe("Phase 2 mission loop contracts", () => {
         "Werbefrei",
         "Kindgerecht",
       ]),
+    });
+    expect(parentTrust).toMatchObject({
+      practicedTopic: "Bruchteile entdecken",
+      trustFacts: ["Geprüft", "Lehrplan-bezogen", "Deterministisch geprüft", "Werbefrei", "Kindgerecht"],
     });
     expect(JSON.stringify(summary)).not.toContain("Tiere und Fussball");
     expect(JSON.stringify(summary)).not.toContain("Mila");
