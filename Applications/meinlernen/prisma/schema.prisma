@@ -28,6 +28,41 @@ model ChildProfile {
   @@index([parentId, createdAt])
 }
 
+model CurriculumSkill {
+  id                  String             @id @default(cuid())
+  slug                String             @unique
+  topic               String
+  childLabel          String
+  sourceReference     String
+  reviewStatus        String
+  gradeSuitability    String
+  difficultyBand      String
+  competencyReference String
+  prerequisites       String
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+  templates           DeterministicTaskTemplate[]
+
+  @@index([topic, reviewStatus])
+}
+
+model DeterministicTaskTemplate {
+  id                   String          @id @default(cuid())
+  slug                 String          @unique
+  curriculumSkillId    String
+  promptTitle          String
+  parameters           String
+  solutionLogic        String
+  acceptedAnswerFormat String
+  hints                String
+  validation           String
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+  curriculumSkill      CurriculumSkill @relation(fields: [curriculumSkillId], references: [id], onDelete: Cascade)
+
+  @@index([curriculumSkillId])
+}
+
 model ObservabilityEvent {
   id         String   @id @default(cuid())
   eventName  String
