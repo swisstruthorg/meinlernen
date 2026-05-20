@@ -11,6 +11,7 @@ export type AccessDenialReason = z.infer<typeof accessDenialReasonSchema>;
 
 export type AuthorizedChildProfile = {
   id: string;
+  parentId: string;
   nickname: string;
   grade: number;
   interests: string;

@@ -18,6 +18,8 @@ vi.mock("next/navigation", () => ({
   redirect: redirectMock,
 }));
 
+vi.mock("server-only", () => ({}));
+
 vi.mock("next/headers", () => ({
   cookies: vi.fn(async () => ({
     get: vi.fn(() => (cookieValue.current ? { value: cookieValue.current } : undefined)),
@@ -155,8 +157,8 @@ describe("PLAT-03 observability ledger", () => {
       },
     });
 
-    const pageModule = await import("@/app/child/page");
-    await pageModule.default();
+    const pageDataModule = await import("@/src/features/child/page-data");
+    await pageDataModule.getChildPageData();
 
     const events = await prisma.observabilityEvent.findMany({ where: { eventName: "child_handoff_ready" } });
     expect(events).toHaveLength(1);
