@@ -70,15 +70,15 @@ export async function getReviewedCurriculumSlice(): Promise<ReviewedCurriculumSk
     orderBy: { slug: "asc" },
   });
 
-  return rows.map((row) => ({
+  return rows.map((row): ReviewedCurriculumSkill => ({
     id: row.id,
     slug: row.slug,
-    topic: row.topic,
+    topic: "fractions",
     childLabel: row.childLabel,
     sourceReference: row.sourceReference,
-    reviewStatus: row.reviewStatus as "reviewed",
+    reviewStatus: "reviewed",
     gradeSuitability: parseStringArray(row.gradeSuitability).map((value) => Number(value)),
-    difficultyBand: row.difficultyBand as "introductory",
+    difficultyBand: "introductory",
     competencyReference: row.competencyReference,
     prerequisites: parseStringArray(row.prerequisites),
   }));

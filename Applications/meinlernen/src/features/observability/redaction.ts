@@ -12,7 +12,9 @@ const FORBIDDEN_METADATA_KEYS = new Set([
   "stack",
 ]);
 
-function isSafeValue(value: unknown): value is string | number | boolean | string[] | null | undefined {
+type SafeMetadataValue = SafeObservabilityMetadata[string];
+
+function isSafeValue(value: unknown): value is SafeMetadataValue {
   if (value === null || value === undefined) {
     return true;
   }
@@ -25,9 +27,15 @@ function isSafeValue(value: unknown): value is string | number | boolean | strin
 }
 
 export function redactObservabilityMetadata(metadata: Record<string, unknown> = {}): SafeObservabilityMetadata {
-  return Object.fromEntries(
-    Object.entries(metadata).filter(([key, value]) => !FORBIDDEN_METADATA_KEYS.has(key) && isSafeValue(value)),
-  );
+  const safeMetadata: SafeObservabilityMetadata = {};
+
+  for (const [key, value] of Object.entries(metadata)) {
+    if (!FORBIDDEN_METADATA_KEYS.has(key) && isSafeValue(value)) {
+      safeMetadata[key] = value;
+    }
+  }
+
+  return safeMetadata;
 }
 
 export function safeValidationMetadata(fieldErrors: Record<string, string[] | undefined>): SafeObservabilityMetadata {
