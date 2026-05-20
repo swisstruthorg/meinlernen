@@ -19,8 +19,8 @@ test("setup-to-child handoff persists the child profile before mission home", as
 
   await expect(page).toHaveURL("/child");
   await expect(page.getByRole("heading", { name: /Mila/ })).toBeVisible();
-  await expect(page.getByText("4. Klasse")).toBeVisible();
-  await expect(page.getByText("Tiere und Fussball")).toBeVisible();
+  await expect(page.getByText("Startklar für die 4. Klasse")).toBeVisible();
+  await expect(page.getByText("Tiere und Fussball").first()).toBeVisible();
   await expect(page.getByRole("button", { name: "Mission starten" })).toBeVisible();
 });
 

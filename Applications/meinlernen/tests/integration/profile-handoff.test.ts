@@ -42,6 +42,8 @@ beforeEach(() => {
 
 afterEach(async () => {
   await prisma.$disconnect();
+  const { prisma: appPrisma } = await import("@/src/lib/prisma");
+  await appPrisma.$disconnect();
   rmSync(tempDir, { recursive: true, force: true });
 });
 
@@ -53,7 +55,7 @@ describe("profile persistence handoff", () => {
     formData.set("grade", "4");
     formData.set("interests", "Tiere und Fussball");
 
-    await expect(createChildProfile({ message: "" }, formData)).rejects.toThrow("NEXT_REDIRECT:/child");
+    await expect(createChildProfile(formData)).rejects.toThrow("NEXT_REDIRECT:/child");
 
     const profiles = await prisma.childProfile.findMany({ include: { parent: true } });
     expect(profiles).toHaveLength(1);
@@ -78,7 +80,7 @@ describe("profile persistence handoff", () => {
     ).toThrow();
   });
 
-  test("createChildProfile ignores browser-supplied ownership by rejecting extra fields before writes", async () => {
+  test("createChildProfile ignores browser-supplied ownership and persists only server-owned fields", async () => {
     const { createChildProfile } = await import("@/src/features/profiles/actions");
     const formData = new FormData();
     formData.set("nickname", "Mila");
@@ -86,8 +88,12 @@ describe("profile persistence handoff", () => {
     formData.set("interests", "Tiere");
     formData.set("parentId", "browser-owner");
 
-    await expect(createChildProfile({ message: "" }, formData)).rejects.toThrow();
-    await expect(prisma.childProfile.count()).resolves.toBe(0);
+    await expect(createChildProfile(formData)).rejects.toThrow("NEXT_REDIRECT:/child");
+
+    const profiles = await prisma.childProfile.findMany({ include: { parent: true } });
+    expect(profiles).toHaveLength(1);
+    expect(profiles[0].parent.sessionKey).toBe("test-parent-session");
+    expect(profiles[0].parentId).not.toBe("browser-owner");
   });
 
   test("child handoff read path returns only the current parent persisted profile", async () => {
