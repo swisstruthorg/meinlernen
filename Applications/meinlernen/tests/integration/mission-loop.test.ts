@@ -72,7 +72,7 @@ describe("Phase 2 mission loop contracts", () => {
       currentTaskIndex: 0,
       status: "active",
     });
-    expect(mission.tasks).toHaveLength(expect.any(Number));
+    expect(Array.isArray(mission.tasks)).toBe(true);
     expect(mission.tasks.length).toBeGreaterThanOrEqual(5);
     expect(mission.tasks.length).toBeLessThanOrEqual(8);
   });
