@@ -1,11 +1,11 @@
 {
   "version": "1.0",
-  "timestamp": "2026-05-20T21:05:03.461Z",
+  "timestamp": "2026-05-21T04:45:25.360Z",
   "phase": "02",
   "phase_name": "approved-child-learning-loop",
   "phase_dir": ".planning/phases/02-approved-child-learning-loop",
   "plan": 3,
-  "task": 0,
+  "task": 1,
   "total_tasks": 3,
   "status": "paused",
   "completed_tasks": [
@@ -13,90 +13,132 @@
       "id": 1,
       "name": "Materialize and validate Phase 2 execution plans",
       "status": "done",
-      "progress": "Plan files were copied into the main phase directory, checker blockers were fixed, and the plans were committed in b9cfce3."
+      "progress": "Committed in b9cfce3 before this session."
     },
     {
       "id": 2,
       "name": "Execute Wave 1 RED contract plan 02-01",
       "status": "done",
-      "progress": "Wave 1 RED tests and summary were merged back to main in 0f39318 after child executor commits 22e1855, 30c1988, and 8b457c2."
+      "progress": "Merged in 0f39318 after child executor commits 22e1855, 30c1988, and 8b457c2."
     },
     {
       "id": 3,
-      "name": "Restore and commit the Wave 1 post-merge build gate",
+      "name": "Restore Wave 1 post-merge build gate",
       "status": "done",
-      "progress": "The Next.js path alias and follow-up type fixes were committed in 3546536 after `npm --prefix /Users/admin/Applications/meinlernen run build` passed."
+      "progress": "Committed in 3546536; build passed."
     },
     {
       "id": 4,
       "name": "Execute Wave 2 plan 02-02",
       "status": "done",
-      "progress": "Executor worktree worktree-agent-a950ea0f completed commits 1c3d6ee, b58300e, e6dccee, and 5e2b853. The branch was merged back to main in merge commit fc252d5. The post-merge build/test gate initially failed because the main checkout had a stale Prisma client after schema changes; `npm --prefix /Users/admin/Applications/meinlernen run prisma:generate` fixed it. Verification then passed: `npm --prefix /Users/admin/Applications/meinlernen run build`, targeted `tests/integration/mission-loop.test.ts`, and the full Vitest suite all passed."
+      "progress": "Merged in fc252d5; post-merge Prisma client regeneration fixed stale-client failures; build and Vitest passed."
+    },
+    {
+      "id": 5,
+      "name": "Execute Wave 3 plan 02-03 Task 1",
+      "status": "in_progress",
+      "progress": "Executor worktree agent-ad5fec6a contains uncommitted UI implementation. Feedback display and resume progression bugs were fixed locally. Current E2E failure is a stale assertion expecting Aufgabe 2 on child home, while actual correct state is Aufgabe 3 von 5 after first correct answer plus unknown-supported completion."
     }
   ],
   "remaining_tasks": [
     {
       "id": 5,
-      "name": "Execute Wave 3 plan 02-03 with its human checkpoint",
-      "status": "not_started"
+      "name": "Finish Wave 3 plan 02-03 Task 1 verification and commit",
+      "status": "in_progress"
     },
     {
       "id": 6,
-      "name": "Run review, verification, tracking updates, and phase completion gates",
+      "name": "Execute Wave 3 plan 02-03 Task 2 collection shelf and parent trust summary",
+      "status": "not_started"
+    },
+    {
+      "id": 7,
+      "name": "Complete Task 3 human UI verification checkpoint",
+      "status": "not_started"
+    },
+    {
+      "id": 8,
+      "name": "Run post-wave gates, merge worktree, update tracking, code review, verification, and phase completion routing",
       "status": "not_started"
     }
   ],
   "blockers": [
     {
-      "description": "The repo root at /Users/admin is heavily dirty with unrelated files and other projects.",
+      "description": "Context is near limit; pause requested before finishing 02-03.",
+      "type": "technical",
+      "workaround": "Resume from HANDOFF and continue inside existing worktree agent-ad5fec6a or manually inspect its files."
+    },
+    {
+      "description": "Executor worktree has uncommitted changes and no Task 1 commit yet.",
+      "type": "technical",
+      "workaround": "Continue from /Users/admin/.claude/worktrees/agent-ad5fec6a, fix E2E assertion to Aufgabe 3, rerun Chromium E2E, then commit explicit plan files only."
+    },
+    {
+      "description": "/Users/admin remains heavily dirty with unrelated files and other projects.",
       "type": "technical",
       "workaround": "Stage and commit only explicit Phase 2 paths. Never use git add . or git add -A from /Users/admin."
     },
     {
       "description": "Worktree merges can fail when untracked files in the main checkout would be overwritten.",
       "type": "technical",
-      "workaround": "Before any future worktree merge, inspect the main checkout for colliding untracked files and back them up or move them aside first. Previous backups are in .planning/tmp-merge-backups/."
+      "workaround": "Before any future worktree merge, compare executor changed paths against untracked files in main and back up collisions under .planning/tmp-merge-backups/."
     },
     {
-      "description": "Playwright WebKit is unavailable on this macOS 13 host for later UI verification.",
+      "description": "Playwright WebKit is unavailable on this macOS 13 host.",
       "type": "external",
-      "workaround": "Use Chromium locally and defer WebKit/tablet verification to supported CI or another host during Wave 3 validation."
-    },
-    {
-      "description": "Residual locked executor worktree /Users/admin/.claude/worktrees/agent-a950ea0f remains after Wave 2 merge because `git worktree remove` reported it was locked by the Claude agent process.",
-      "type": "technical",
-      "workaround": "Do not rely on broad worktree cleanup. It is already merged; leave it alone unless deliberately cleaning locked worktrees later."
+      "workaround": "Use Chromium locally and defer WebKit/tablet verification to supported CI or another host."
     }
   ],
   "human_actions_pending": [],
   "decisions": [
     {
-      "decision": "Keep Phase 2 in MVP vertical-slice mode.",
-      "rationale": "The roadmap marks Phase 2 as MVP and the child learning loop should be delivered as complete user-facing slices.",
+      "decision": "Preserve the existing isolated executor worktree rather than merging partial work.",
+      "rationale": "Task 1 has not passed verification and no atomic commit exists yet.",
       "phase": "02"
     },
     {
-      "decision": "Treat Phase 2 as a persistence-and-flow phase, not a new AI-generation phase.",
-      "rationale": "The reviewed deterministic mission boundary from Phase 1 remains intact; this phase adds durable mission state, progress, rewards, and trust summaries on top.",
+      "decision": "Use URL search params to surface server-action feedback on the server-rendered mission page.",
+      "rationale": "Mission feedback was returned ephemerally from server actions but lost when the page re-rendered from persisted state.",
       "phase": "02"
     },
     {
-      "decision": "Preserve server-side authorization, deterministic grading, and privacy-safe observability as hard boundaries.",
-      "rationale": "The locked context and research artifacts require ownership resolution, correctness checks, and telemetry redaction to stay server-side.",
+      "decision": "Normalize mission page state if the persisted currentTaskIndex points at a completed task.",
+      "rationale": "Direct mission route entry could show a completed task until startOrResumeMission advanced to the next unfinished task.",
       "phase": "02"
     },
     {
-      "decision": "Regenerate Prisma client in the main checkout after merging schema-changing executor worktrees.",
-      "rationale": "The Wave 2 executor self-check passed in its worktree, but the main checkout build and tests failed until `prisma generate` refreshed @prisma/client for the merged schema.",
+      "decision": "Update the E2E resume expectation from Aufgabe 2 to Aufgabe 3.",
+      "rationale": "The flow intentionally completes task 2 via Ich weiss es nicht before returning home, so Aufgabe 3 is the correct next task.",
       "phase": "02"
     }
   ],
   "uncommitted_files": [
     "/Users/admin/.planning/HANDOFF.json",
     "/Users/admin/.planning/phases/02-approved-child-learning-loop/.continue-here.md",
-    "/Users/admin/.planning/ROADMAP.md",
-    "/Users/admin/.planning/STATE.md"
+    "/Users/admin/.planning/STATE.md",
+    "/Users/admin/.claude/worktrees/agent-ad5fec6a/Applications/meinlernen/app/child/page.tsx",
+    "/Users/admin/.claude/worktrees/agent-ad5fec6a/Applications/meinlernen/app/child/mission/actions.ts",
+    "/Users/admin/.claude/worktrees/agent-ad5fec6a/Applications/meinlernen/app/child/mission/page.tsx",
+    "/Users/admin/.claude/worktrees/agent-ad5fec6a/Applications/meinlernen/app/layout.tsx",
+    "/Users/admin/.claude/worktrees/agent-ad5fec6a/Applications/meinlernen/app/styles.css",
+    "/Users/admin/.claude/worktrees/agent-ad5fec6a/Applications/meinlernen/playwright.config.ts",
+    "/Users/admin/.claude/worktrees/agent-ad5fec6a/Applications/meinlernen/playwright.local.config.ts",
+    "/Users/admin/.claude/worktrees/agent-ad5fec6a/Applications/meinlernen/src/components/mission-home-card.tsx",
+    "/Users/admin/.claude/worktrees/agent-ad5fec6a/Applications/meinlernen/src/components/mission-progress-card.tsx",
+    "/Users/admin/.claude/worktrees/agent-ad5fec6a/Applications/meinlernen/src/components/mission-task-screen.tsx",
+    "/Users/admin/.claude/worktrees/agent-ad5fec6a/Applications/meinlernen/src/features/child/page-data.ts",
+    "/Users/admin/.claude/worktrees/agent-ad5fec6a/Applications/meinlernen/src/features/mission-loop/actions.ts",
+    "/Users/admin/.claude/worktrees/agent-ad5fec6a/Applications/meinlernen/src/features/mission-loop/queries.ts",
+    "/Users/admin/.claude/worktrees/agent-ad5fec6a/Applications/meinlernen/src/features/mission-selection/selectors.ts",
+    "/Users/admin/.claude/worktrees/agent-ad5fec6a/Applications/meinlernen/tests/e2e/phase2-approved-loop.spec.ts"
   ],
-  "next_action": "Resume Phase 2 at Wave 3 plan 02-03. Read the 02-03 plan and UI spec, dispatch/execute Wave 3, preserve explicit path staging, check untracked merge collisions before merging any worktree, then run build/test gates again.",
-  "context_notes": "Wave 2 is complete and green after the main checkout Prisma client regeneration. Do not re-run Wave 2 unless investigating a regression. The next productive work is the child UI and parent trust view in 02-03, followed by phase-level review and verification."
+  "background_processes": [
+    {
+      "id": "bmke8hik8",
+      "description": "Next.js dev server running in executor worktree on http://127.0.0.1:3000",
+      "cwd": "/Users/admin/.claude/worktrees/agent-ad5fec6a/Applications/meinlernen"
+    }
+  ],
+  "next_action": "Resume Phase 2 plan 02-03 in /Users/admin/.claude/worktrees/agent-ad5fec6a. First edit tests/e2e/phase2-approved-loop.spec.ts line 47 to expect Aufgabe 3 von [5-8], rerun the Chromium E2E against the running dev server, then commit Task 1 explicitly if green.",
+  "context_notes": "Current story: child setup -> /child mission card -> /child/mission server actions -> Prisma mission state -> server-rendered feedback/resume UI. The first confirmed broken boundary was fixed: feedback now appears after submit. The second was fixed: continue/direct mission entry now normalizes to next unfinished task. The remaining known failure is test expectation drift, not a product regression. Do not merge partial work until Task 1 passes and is committed."
 }
