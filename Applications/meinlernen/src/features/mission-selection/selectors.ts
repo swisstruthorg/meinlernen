@@ -43,14 +43,26 @@ export function buildMissionSelectionInput(childProfile: AuthorizedChildProfile)
 
 export async function selectMissionForChild(childProfile: AuthorizedChildProfile): Promise<SelectedMission> {
   const selectionInput = buildMissionSelectionInput(childProfile);
-  const reviewedSkills = await getReviewedCurriculumSlice();
+  let reviewedSkills = await getReviewedCurriculumSlice();
+
+  if (reviewedSkills.length === 0) {
+    const { seedReviewedFractionsSlice } = await import("@/src/features/curriculum/queries");
+    await seedReviewedFractionsSlice();
+    reviewedSkills = await getReviewedCurriculumSlice();
+  }
+
   const skill = reviewedSkills.find((candidate) => candidate.gradeSuitability.includes(selectionInput.grade));
 
   if (!skill) {
     throw new Error("No reviewed curriculum skill available for child grade");
   }
 
-  const templates = await getTemplatesForSkillSlug(skill.slug);
+  let templates = await getTemplatesForSkillSlug(skill.slug);
+  if (templates.length === 0) {
+    const { seedReviewedFractionsSlice } = await import("@/src/features/curriculum/queries");
+    await seedReviewedFractionsSlice();
+    templates = await getTemplatesForSkillSlug(skill.slug);
+  }
   const template = templates[0];
 
   if (!template) {

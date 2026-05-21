@@ -20,7 +20,7 @@ test("Phase 2 approved child loop starts, resumes, completes, rewards, and expos
   await expect(page.getByRole("heading", { name: /Mila/ })).toBeVisible();
   await expect(page.getByText("Startklar für die 4. Klasse")).toBeVisible();
 
-  const startMission = page.getByRole("link", { name: /Mission starten/ });
+  const startMission = page.getByRole("button", { name: /Mission starten/ });
   await expect(startMission).toBeVisible();
   await startMission.click();
 
@@ -32,54 +32,54 @@ test("Phase 2 approved child loop starts, resumes, completes, rewards, and expos
 
   await page.getByLabel(/Antwort|Zähler|Anteil/).first().fill("1/2");
   await page.getByRole("button", { name: /Prüfen|Antwort prüfen/ }).click();
-  await expect(page.getByText("Richtig")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Richtig" })).toBeVisible();
   await page.getByRole("button", { name: /Weiter/ }).click();
 
   await page.getByRole("button", { name: "Hinweis" }).click();
-  await expect(page.getByText(/Tipp|Hinweis/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hinweis" })).toBeVisible();
   await page.getByRole("button", { name: "Ich weiss es nicht" }).click();
   await expect(page.getByText(/Gut weitergemacht|Noch nicht ganz/)).toBeVisible();
   await page.getByRole("button", { name: /Weiter/ }).click();
 
   await page.goto("/child");
-  const resumeMission = page.getByRole("link", { name: /Mission fortsetzen/ });
+  const resumeMission = page.getByRole("button", { name: /Mission fortsetzen/ });
   await expect(resumeMission).toBeVisible();
-  await expect(page.getByText(/2 von [5-8]|Aufgabe 3/)).toBeVisible();
+  await expect(page.getByText(/Aufgabe 3 von [5-8]/).first()).toBeVisible();
   await resumeMission.click();
 
   await expect(page).toHaveURL(/\/child\/mission/);
   await expect(page.getByText(/Aufgabe 3 von [5-8]/)).toBeVisible();
   await expect(page.getByText("Richtig")).toHaveCount(0);
 
-  for (let step = 0; step < 6; step += 1) {
-    const unknown = page.getByRole("button", { name: "Ich weiss es nicht" });
-    if ((await unknown.count()) === 0) {
-      break;
-    }
+  const successHeading = page.getByRole("heading", { name: "Mission geschafft" });
 
-    await unknown.click();
-    await expect(page.getByText(/Gut weitergemacht|Noch nicht ganz|Richtig/)).toBeVisible();
+  await page.getByRole("button", { name: "Ich weiss es nicht" }).click();
+  await expect(page.getByRole("heading", { name: "Gut weitergemacht" })).toBeVisible();
+  await page.getByRole("button", { name: "Weiter" }).click();
+  await expect(page.getByText(/Aufgabe 4 von [5-8]/)).toBeVisible();
 
-    const continueButton = page.getByRole("button", { name: /Weiter|Mission abschliessen/ });
-    if ((await continueButton.count()) === 0) {
-      break;
-    }
-    await continueButton.first().click();
-  }
+  await page.getByRole("button", { name: "Ich weiss es nicht" }).click();
+  await expect(page.getByRole("heading", { name: "Gut weitergemacht" })).toBeVisible();
+  await page.getByRole("button", { name: "Weiter" }).click();
+  await expect(page.getByText(/Aufgabe 5 von [5-8]/)).toBeVisible();
 
-  await expect(page.getByRole("heading", { name: "Mission geschafft" })).toBeVisible();
-  await expect(page.getByText(/Sammelkarte|Karte|Collectible/)).toBeVisible();
+  await page.getByRole("button", { name: "Ich weiss es nicht" }).click();
+  await expect(successHeading).toBeVisible();
+  await expect(page.getByLabel("Sammelkarte freigeschaltet")).toBeVisible();
+
+  await expect(successHeading).toBeVisible();
+  await expect(page.getByLabel("Sammelkarte freigeschaltet")).toBeVisible();
 
   await page.goto("/child");
-  await expect(page.getByText(/Heute geübt|Fortschritt|geschafft/)).toBeVisible();
-  await expect(page.getByText(/Sammlung|Regal|Sammelkarten/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Heute geübt" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sammelkarten-Regal" })).toBeVisible();
   await expect(page.getByRole("link", { name: /Für Eltern/ })).toBeVisible();
 
   await page.getByRole("link", { name: /Für Eltern/ }).click();
   await expect(page.getByRole("heading", { name: /Für Eltern|Was heute geübt wurde/ })).toBeVisible();
-  await expect(page.getByText("Geprüft")).toBeVisible();
-  await expect(page.getByText("Lehrplan-bezogen")).toBeVisible();
-  await expect(page.getByText("Deterministisch geprüft")).toBeVisible();
-  await expect(page.getByText("Werbefrei")).toBeVisible();
-  await expect(page.getByText("Kindgerecht")).toBeVisible();
+  await expect(page.getByText("Geprüft", { exact: true })).toBeVisible();
+  await expect(page.getByText("Lehrplan-bezogen", { exact: true })).toBeVisible();
+  await expect(page.getByText("Deterministisch geprüft", { exact: true })).toBeVisible();
+  await expect(page.getByText("Werbefrei", { exact: true })).toBeVisible();
+  await expect(page.getByText("Kindgerecht", { exact: true })).toBeVisible();
 });

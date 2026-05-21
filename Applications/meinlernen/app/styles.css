@@ -1,0 +1,234 @@
+:root {
+  color-scheme: light;
+  --bg: #f8fafc;
+  --surface: #e2e8f0;
+  --surface-strong: #ffffff;
+  --accent: #2563eb;
+  --text: #0f172a;
+  --muted: #334155;
+  --border: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.childShell {
+  display: grid;
+  gap: 24px;
+}
+
+.panel,
+.missionCard,
+.progressCard,
+.collectionCard,
+.parentTrustCard,
+.feedbackPanel,
+.collectibleReveal {
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.panel,
+.missionCard,
+.parentTrustCard {
+  padding: 32px;
+}
+
+.progressCard,
+.collectionCard {
+  padding: 24px;
+}
+
+.stack,
+.formGrid,
+.taskScreen,
+.feedbackPanel,
+.collectionList,
+.parentTrustFacts,
+.parentTrustSummary {
+  display: grid;
+  gap: 16px;
+}
+
+.childIntro {
+  gap: 12px;
+}
+
+.eyebrow,
+.label,
+.helper,
+.parentEntry {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.eyebrow {
+  color: var(--accent);
+  margin: 0;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.missionTitle {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.copy,
+.taskQuestion,
+.factList,
+.summaryList {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+  color: var(--muted);
+}
+
+.formGrid {
+  gap: 24px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.input,
+.select,
+.textarea,
+.answerInput {
+  min-height: 56px;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  background: #fff;
+}
+
+.textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.primaryButton,
+.secondaryButton {
+  min-height: 56px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primaryButton {
+  background: var(--accent);
+  color: white;
+}
+
+.secondaryButton {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.progressTrack {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.taskProgressHeader,
+.taskPrompt,
+.answerArea,
+.supportActions,
+.feedbackArea {
+  display: grid;
+  gap: 16px;
+}
+
+.supportActions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.collectionList,
+.parentTrustFacts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.collectionItem,
+.factItem {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.parentEntry {
+  justify-self: start;
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .shell {
+    padding: 24px 16px 48px;
+  }
+
+  .panel,
+  .missionCard,
+  .parentTrustCard {
+    padding: 24px;
+  }
+
+  .supportActions {
+    grid-template-columns: 1fr;
+  }
+}

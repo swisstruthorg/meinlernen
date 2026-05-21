@@ -62,23 +62,35 @@ export function buildDeterministicMissionTasks(selectedMission: SelectedMission)
   }));
 }
 
+function missionSessionInclude() {
+  return {
+    tasks: {
+      include: { attempts: { orderBy: { attemptNumber: "asc" } } },
+      orderBy: { taskOrder: "asc" },
+    },
+    collectibleUnlocks: {
+      include: { collectibleDefinition: true },
+      orderBy: { unlockedAt: "desc" },
+    },
+  } as const;
+}
+
 export async function findActiveMissionForChild(childProfileId: string) {
   return prisma.missionSession.findFirst({
     where: {
       childProfileId,
       status: "active",
     },
-    include: {
-      tasks: {
-        include: { attempts: { orderBy: { attemptNumber: "asc" } } },
-        orderBy: { taskOrder: "asc" },
-      },
-      collectibleUnlocks: {
-        include: { collectibleDefinition: true },
-        orderBy: { unlockedAt: "desc" },
-      },
-    },
+    include: missionSessionInclude(),
     orderBy: { startedAt: "desc" },
+  });
+}
+
+export async function findLatestMissionForChild(childProfileId: string) {
+  return prisma.missionSession.findFirst({
+    where: { childProfileId },
+    include: missionSessionInclude(),
+    orderBy: [{ completedAt: "desc" }, { startedAt: "desc" }],
   });
 }
 
@@ -137,6 +149,55 @@ export async function ensureCollectibleDefinition(selectedMission: SelectedMissi
       slug: `${selectedMission.skill.slug}-fraction-explorer-card`,
       curriculumSkillId: selectedMission.skill.id,
       deterministicTemplateId: selectedMission.template.id,
+      label: "Bruch-Entdecker Karte",
+      description: "Verdient für eine vollständig gelöste Bruch-Mission.",
+      imageAlt: "Sammelkarte Bruch-Entdecker",
+      reviewStatus: "reviewed",
+    },
+  });
+}
+
+export async function ensureReviewedMissionCatalog() {
+  const hasSkill = await prisma.curriculumSkill.findFirst({
+    where: { topic: "fractions", reviewStatus: "reviewed" },
+    select: { id: true },
+  });
+
+  if (!hasSkill) {
+    const { seedReviewedFractionsSlice } = await import("@/src/features/curriculum/queries");
+    await seedReviewedFractionsSlice();
+  }
+}
+
+export async function ensureMissionCollectibleCatalog() {
+  await ensureReviewedMissionCatalog();
+
+  const skill = await prisma.curriculumSkill.findFirst({
+    where: { topic: "fractions", reviewStatus: "reviewed" },
+    orderBy: { slug: "asc" },
+  });
+  if (!skill) return;
+
+  const template = await prisma.deterministicTaskTemplate.findFirst({
+    where: { curriculumSkillId: skill.id },
+    orderBy: { slug: "asc" },
+  });
+  if (!template) return;
+
+  await prisma.collectibleDefinition.upsert({
+    where: { slug: `${skill.slug}-fraction-explorer-card` },
+    update: {
+      curriculumSkillId: skill.id,
+      deterministicTemplateId: template.id,
+      label: "Bruch-Entdecker Karte",
+      description: "Verdient für eine vollständig gelöste Bruch-Mission.",
+      imageAlt: "Sammelkarte Bruch-Entdecker",
+      reviewStatus: "reviewed",
+    },
+    create: {
+      slug: `${skill.slug}-fraction-explorer-card`,
+      curriculumSkillId: skill.id,
+      deterministicTemplateId: template.id,
       label: "Bruch-Entdecker Karte",
       description: "Verdient für eine vollständig gelöste Bruch-Mission.",
       imageAlt: "Sammelkarte Bruch-Entdecker",

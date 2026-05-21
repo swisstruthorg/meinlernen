@@ -15,8 +15,10 @@ import {
   buildDeterministicMissionTasks,
   ensureCollectibleDefinition,
   findActiveMissionForChild,
+  findLatestMissionForChild,
   getCollectionPreview,
   getMissionSessionGraph,
+  ensureMissionCollectibleCatalog,
   getNextUnfinishedTaskIndex,
   parseMissionState,
 } from "@/src/features/mission-loop/queries";
@@ -116,6 +118,13 @@ export async function getActiveMissionState(): Promise<MissionLoopState | null> 
   return stateForMission(activeMission.id, childProfile.id);
 }
 
+export async function getLatestMissionState(): Promise<MissionLoopState | null> {
+  const childProfile = await requireAuthorizedChild();
+  const mission = await findLatestMissionForChild(childProfile.id);
+  if (!mission) return null;
+  return stateForMission(mission.id, childProfile.id);
+}
+
 export async function submitMissionAnswer(input: SubmitMissionAnswerInput): Promise<MissionLoopState> {
   const childProfile = await requireAuthorizedChild();
   const task = await prisma.missionTask.findUnique({
@@ -153,7 +162,7 @@ export async function submitMissionAnswer(input: SubmitMissionAnswerInput): Prom
   return stateForMission(task.missionSessionId, childProfile.id, {
     outcome: isCorrect ? "correct" : "incorrect",
     correct: isCorrect,
-    message: isCorrect ? "Richtig gelöst." : "Noch nicht ganz. Versuch es nochmals.",
+    message: isCorrect ? "Genau, das passt." : "Noch nicht ganz. Versuch es nochmals.",
     penaltyApplied: false,
   });
 }
@@ -195,6 +204,7 @@ async function maybeCompleteMission(missionSessionId: string, childProfileId: st
 async function completeMissionInternal(missionSessionId: string, childProfileId: string) {
   const mission = await prisma.missionSession.findFirst({ where: { id: missionSessionId, childProfileId } });
   if (!mission) throw new Error("Mission not found for authorized child profile");
+  await ensureMissionCollectibleCatalog();
   const collectible = await prisma.collectibleDefinition.findFirstOrThrow({
     where: { curriculumSkillId: mission.curriculumSkillId, deterministicTemplateId: mission.deterministicTemplateId, reviewStatus: "reviewed" },
     orderBy: { createdAt: "asc" },
